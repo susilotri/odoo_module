@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+
+        <record id="employee_family_list_view" model="ir.ui.view">
+            <field name="name">employee.family.list</field>
+            <field name="model">employee.family</field>
+            <field name="arch" type="xml">
+                <list>
+                    <field name="name"/>
+                    <field name="date_of_birth"/>
+                    <field name="family_relation"/>
+                    <field name="employee_id"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="employee_family_form_view" model="ir.ui.view">
+            <field name="name">employee.family.form</field>
+            <field name="model">employee.family</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <group>
+                            <field name="name"/>
+                            <field name="date_of_birth"/>
+                            <field name="family_relation"/>
+                            <field name="employee_id"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="employee_family_action_window" model="ir.actions.act_window">
+            <field name="name">Employee Family</field>
+            <field name="res_model">employee.family</field>
+            <field name="view_mode">list,form,kanban</field>
+        </record>
+
+
+        <menuitem id="employee_family_menu_root" name="Employee Family"/>
+
+        <menuitem id="employee_family_menu_1" name="Family Records" parent="employee_family_menu_root"/>
+        <menuitem id="employee_family_menu_2" name="Server Action" parent="employee_family_menu_root"/>
+
+        <menuitem id="employee_family_menu_1_list" name="List" parent="employee_family_menu_1"
+                  action="employee_family_action_window"/>
+
+
+    </data>
+</odoo>

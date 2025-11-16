@@ -1,0 +1,55 @@
+<odoo>
+    <template id="portal_employee_family_list" name="Employee Family Portal Page">
+        <t t-call="portal.portal_layout">
+            <div class="container my-4">
+                
+                <h2>Employee Family List</h2>
+
+                <div class="text-end mb-3">
+                    <a href="/my/employee-family/create" class="btn btn-primary">
+                        Add Family Member
+                    </a>
+                </div>
+
+                <table class="table table-bordered o_portal_table">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Name</th>
+                            <th>Relation</th>
+                            <th>Date of Birth</th>
+                            <th class="text-center">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                        <t t-if="families">
+                            <t t-foreach="families" t-as="fam">
+                                <tr>
+                                    <td><t t-esc="fam.name" /></td>
+                                    <td><t t-esc="fam.family_relation" /></td>
+                                    <td><t t-esc="fam.date_of_birth" /></td>
+                                    <td class="text-center">
+                                        <a t-att-href="'/my/employee-family/%d/edit' % fam.id"
+                                           class="btn btn-sm btn-secondary">
+                                            Edit
+                                        </a>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+
+                        <t t-if="not families">
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">
+                                    No family data found.
+                                </td>
+                            </tr>
+                        </t>
+
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+</odoo>

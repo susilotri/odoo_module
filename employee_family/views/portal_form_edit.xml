@@ -1,0 +1,52 @@
+<odoo>
+    <template id="portal_employee_family_edit" name="Employee Family Edit Form">
+        <t t-call="portal.portal_layout">
+
+            <div class="container my-4">
+
+                <h2>Edit Family Member</h2>
+                <t t-if="error_message">
+                    <div class="alert alert-danger" role="alert">
+                        <t t-esc="error_message"/>
+                    </div>
+                </t>
+
+                <form t-att-action="'/my/employee-family/%s/edit/submit' % data.id" method="post" class="mt-3">
+
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Full Name</label>
+                        <input name="name" type="text" required="required" class="form-control"
+                               t-att-value="data.name"/>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Relation Type</label>
+                        <select name="family_relation" class="form-select" required="required">
+                            <option value="father"  t-att-selected="'selected' if data.family_relation == 'father' else None">Father</option>
+                            <option value="mother"  t-att-selected="'selected' if data.family_relation == 'mother' else None">Mother</option>
+                            <option value="husband" t-att-selected="'selected' if data.family_relation == 'husband' else None">Husband</option>
+                            <option value="wife"    t-att-selected="'selected' if data.family_relation == 'wife' else None">Wife</option>
+                            <option value="sibling" t-att-selected="'selected' if data.family_relation == 'sibling' else None">Sibling</option>
+                            <option value="child"   t-att-selected="'selected' if data.family_relation == 'child' else None">Child</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Date of Birth</label>
+                        <input name="date_of_birth" type="date" required="required" class="form-control"
+                               t-att-value="data.date_of_birth"/>
+                    </div>
+
+                    <div class="d-flex gap-2 mt-3">
+                        <button type="submit" class="btn btn-success">Update</button>
+                        <a href="/my/employee-family" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+
+                </form>
+            </div>
+
+        </t>
+    </template>
+</odoo>
